@@ -1,12 +1,11 @@
 import platform
 import shutil
 
-def check_disk_space(free_gib):
-    if free_gib >= 10:
-        return "PASS: At least 10 GiB of disk space is available."
+def check_disk_space(free_gib, minimum_gib=10):
+    if free_gib >= minimum_gib:
+        return f"PASS: At least {minimum_gib} GiB of disk space is available."
     else:
-        return "WARNING: Less than 10 GiB of disk space is available."
-
+        return f"WARNING: Less than {minimum_gib} GiB of disk space is available."
 
 def main():
     print("PC Diagnostics")

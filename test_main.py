@@ -38,6 +38,13 @@ class TestDiskSpace(unittest.TestCase):
             "PASS: At least 10 GiB of disk space is available."
         )
 
+    def test_custom_threshold(self):
+        result = check_disk_space(15, 20)
+        self.assertEqual(
+            result,
+            "WARNING: Less than 20 GiB of disk space is available."
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
