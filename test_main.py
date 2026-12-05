@@ -24,5 +24,20 @@ class TestDiskSpace(unittest.TestCase):
             "PASS: At least 10 GiB of disk space is available."
         )
 
+    def test_just_below_threshold(self):
+        result = check_disk_space(9.99)
+        self.assertEqual(
+            result,
+            "WARNING: Less than 10 GiB of disk space is available."
+        )
+
+    def test_just_above_threshold(self):
+        result = check_disk_space(10.01)
+        self.assertEqual(
+            result, 
+            "PASS: At least 10 GiB of disk space is available."
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

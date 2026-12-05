@@ -30,7 +30,8 @@ py main.py
 py -m unittest -v
 ```
 
-Three tests cover free-space values below, exactly at, and above 10 GiB.
+Five tests cover 9, 9.99, 10, 10.01, and 11 GiB, checking values below,
+exactly at, and above the threshold.
 
 ## Testing exercise
 
